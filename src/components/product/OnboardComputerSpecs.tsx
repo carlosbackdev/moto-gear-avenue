@@ -1,3 +1,4 @@
+import { COMPATIBLE_MODELS } from '@/lib/onboard-computer';
 import {
   BatteryCharging,
   Cable,
@@ -50,11 +51,7 @@ const APP_FUNCTIONS = [
   'Mantenimientos, recordatorios, históricos y analítica ampliada.',
 ];
 
-const COMPATIBILITY = [
-  ['Kawasaki ER-6n', 'Todos los años', 'Compatible'],
-  ['Kawasaki ER-6f', 'Todos los años', 'Compatible'],
-  ['Kawasaki Z750', 'Modelos 2005-2012', 'Compatible'],
-];
+const COMPATIBILITY = COMPATIBLE_MODELS.map(({ model, years }) => [model, years, 'Compatible'] as const);
 
 function FeatureList({ items }: { items: string[] }) {
   return (
