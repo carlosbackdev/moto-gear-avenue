@@ -1,8 +1,8 @@
-Si se te ha encendido el testigo **FI** en tu Kawasaki ER-6n, ER-6f o Z750, la ECU ya sabe qué le pasa a la moto. Ha guardado un **código de servicio** de dos cifras que señala el sensor o el circuito que ha fallado. En este artículo te explicamos qué significa cada código y cómo leerlo.
+Si se te ha encendido el testigo **FI** en tu Kawasaki ER-6n, ER-6f, Versys 650, Z750, Z800 o ZX-6R, la ECU ya sabe qué le pasa a la moto. Ha guardado un **código de servicio** de dos cifras que señala el sensor o el circuito que ha fallado. En este artículo te explicamos qué significa cada código y cómo leerlo.
 
 ## Tabla de códigos de servicio Kawasaki (DFI)
 
-Estos son los códigos más habituales en las Kawasaki de inyección de la generación ER-6 / Z750 / Z1000. **No todos los modelos tienen todos los sensores**: por ejemplo, la sonda lambda solo aparece en versiones europeas a partir de cierto año. Confirma siempre con el manual de taller de tu moto.
+Estos son los códigos más habituales en las Kawasaki de inyección de la generación ER-6 / Versys 650 / Z750 / Z800 / ZX-6R. **No todos los modelos tienen todos los sensores**: por ejemplo, la sonda lambda solo aparece en versiones europeas a partir de cierto año. Confirma siempre con el manual de taller de tu moto.
 
 | Código | Qué indica | Qué revisar primero |
 |---|---|---|
@@ -40,6 +40,6 @@ El [ordenador de a bordo MotoGear](/ordenador-a-bordo) se conecta al **conector 
 - **Los borra** cuando ya has solucionado el problema, sin pasar por el taller.
 - Además, te enseña en directo la marcha, la temperatura del motor y el voltaje de la batería, que es justo lo que necesitas para comprobar si el arreglo ha funcionado.
 
-Compatible con **Kawasaki ER-6n, ER-6f (todos los años) y Z750 (2005–2012)**. Si tienes otro modelo, [escríbenos](/contact) y lo comprobamos.
+Compatible con **ER-6n y ER-6f (todos los años), Ninja 650R (2006–2011), Versys 650 (2007–2014), Z750 (2005–2012), Z750R (2011–2012), Z800 (2013–2016) y ZX-6R (2003–2008)**. Si tienes otro modelo, [escríbenos](/contact) y lo comprobamos.
 
 > Aviso: esta tabla es orientativa. Un código indica el circuito que ha fallado, no siempre la pieza: muchas veces el problema es un conector sucio o un cable dañado. Ante dudas de seguridad, acude a un taller.
