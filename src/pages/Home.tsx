@@ -199,12 +199,12 @@ export default function Home() {
         <meta name="description" content={DEFAULT_SEO.defaultDescription} />
         <meta
           name="keywords"
-          content="ordenador de a bordo Kawasaki, Kawasaki ER-6n, Kawasaki ER-6f, Kawasaki Z750, indicador de marcha, telemetría moto, lector DTC Kawasaki, pantalla ESP32"
+          content="ordenador de a bordo Kawasaki, Kawasaki ER-6n, Kawasaki ER-6f, Kawasaki Z750, códigos de avería Kawasaki, borrar avería ER-6n, testigo FI, indicador de marcha"
         />
         <link rel="canonical" href={DEFAULT_SEO.siteUrl} />
         <meta property="og:title" content={DEFAULT_SEO.defaultTitle} />
         <meta property="og:description" content={DEFAULT_SEO.defaultDescription} />
-        <meta property="og:image" content={`${DEFAULT_SEO.siteUrl}/media/motogear-producto.webp`} />
+        <meta property="og:image" content={DEFAULT_SEO.defaultImage} />
         <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
       </Helmet>
 
