@@ -8,7 +8,7 @@ Por eso, la mayoría de propietarios acaba pasando por el taller, que usa la her
 
 ## Qué necesitas
 
-- Una Kawasaki **ER-6n, ER-6f o Z750 (2005–2012)**.
+- Una Kawasaki compatible: ER-6n, ER-6f, Ninja 650R, Versys 650, Z750, Z750R, Z800 o ZX-6R (años abajo).
 - El [ordenador de a bordo MotoGear](/ordenador-a-bordo).
 - Un móvil, si quieres usar la app (opcional: el equipo funciona solo con su pantalla).
 
@@ -33,6 +33,6 @@ No es solo un lector de averías. Al quedarse instalado en la moto, funciona com
 
 ## ¿Funciona en mi moto?
 
-Compatibilidad confirmada: **ER-6n y ER-6f de todos los años, y Z750 de 2005 a 2012**. Si tienes otra Kawasaki de inyección de la misma época, [escríbenos con el modelo, el año y una foto del conector](/contact) y te decimos si es compatible.
+Modelos compatibles: **ER-6n y ER-6f (todos los años), Ninja 650R (2006–2011), Versys 650 (2007–2014), Z750 (2005–2012), Z750R (2011–2012), Z800 (2013–2016) y ZX-6R (2003–2008)**. Si tienes otra Kawasaki de inyección de la misma época, [escríbenos con el modelo, el año y una foto del conector](/contact) y te decimos si es compatible.
 
 👉 [Ver el ordenador de a bordo MotoGear](/ordenador-a-bordo)

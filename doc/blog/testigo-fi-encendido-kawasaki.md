@@ -12,7 +12,7 @@ Muchas veces la moto sigue funcionando, porque la ECU usa un valor de reserva pa
 - **Si la moto tironea, se para o pierde potencia**: para en un lugar seguro. No fuerces el motor.
 - **Si además sube la temperatura**: para el motor. Puede ser el sensor de temperatura o el ventilador (código 14 o 56).
 
-## Las 5 causas más comunes en ER-6n, ER-6f y Z750
+## Las 5 causas más comunes en ER-6, Versys 650, Z750 y Z800
 
 1. **Conectores sucios u oxidados.** Es la causa número uno en motos con años. Lluvia, lavados a presión y vibraciones.
 2. **Sensor de caída (código 31).** Si la moto se ha caído o la has tumbado, se activa. Suele bastar con apagarla y encenderla.
@@ -36,4 +36,4 @@ Además, ver el **voltaje de la batería** y la **temperatura del motor** en dir
 - La ECU ya sabe qué pasa: solo tienes que leer el código.
 - Muchas averías se resuelven limpiando un conector o cargando la batería.
 
-¿Tienes una ER-6n, ER-6f o Z750? [Consulta la compatibilidad](/ordenador-a-bordo) y deja de ir a ciegas.
+¿Tienes una ER-6n, ER-6f, Ninja 650R, Versys 650, Z750, Z800 o ZX-6R? [Consulta la compatibilidad](/ordenador-a-bordo) y deja de ir a ciegas.

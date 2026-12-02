@@ -25,7 +25,7 @@ import { productService } from '@/services/product.service';
 import { Product } from '@/types/models';
 import { LeadSource } from '@/types/lead';
 
-import { ONBOARD_COMPUTER_PATH, ONBOARD_COMPUTER_SLUG } from '@/lib/onboard-computer';
+import { ONBOARD_COMPUTER_PATH, ONBOARD_COMPUTER_SLUG, COMPATIBLE_MODELS, COMPATIBLE_MODELS_TEXT } from '@/lib/onboard-computer';
 
 const deviceFeatures = [
   {
@@ -63,11 +63,7 @@ const appFeatures = [
   'Ver análisis e históricos con más detalle que en la pantalla de la moto.',
 ];
 
-const compatibleModels = [
-  { model: 'Kawasaki ER-6n', years: 'Todos los años', detail: 'Confirma el tipo de conector' },
-  { model: 'Kawasaki ER-6f', years: 'Todos los años', detail: 'Confirma el tipo de conector' },
-  { model: 'Kawasaki Z750', years: 'Modelos 2005-2012', detail: 'Confirma el tipo de conector' },
-];
+const compatibleModels = COMPATIBLE_MODELS.map((item) => ({ ...item, detail: 'Confirma el tipo de conector' }));
 
 const ownershipSteps = [
   { title: 'Comprueba tu modelo', description: 'Indícanos el modelo, el año y el conector de tu Kawasaki para confirmar el kit adecuado antes de comprar.' },
@@ -88,7 +84,7 @@ const faqs = [
   {
     question: '¿Con qué motos es compatible?',
     answer:
-      'El equipo es compatible con Kawasaki ER-6n y ER-6f de todos los años, y con Kawasaki Z750 de los modelos 2005 a 2012. Confirma el tipo de conector antes de comprar.',
+      `El equipo es compatible con las Kawasaki ${COMPATIBLE_MODELS_TEXT}. Revisa los años de cada modelo en la tabla de compatibilidad y confirma el tipo de conector antes de comprar.`,
   },
   {
     question: '¿Necesita el móvil para funcionar?',
@@ -199,7 +195,7 @@ export default function Home() {
         <meta name="description" content={DEFAULT_SEO.defaultDescription} />
         <meta
           name="keywords"
-          content="ordenador de a bordo Kawasaki, Kawasaki ER-6n, Kawasaki ER-6f, Kawasaki Z750, códigos de avería Kawasaki, borrar avería ER-6n, testigo FI, indicador de marcha"
+          content="ordenador de a bordo Kawasaki, Kawasaki ER-6n, Kawasaki ER-6f, Ninja 650R, Versys 650, Kawasaki Z750, Z750R, Z800, ZX-6R, códigos de avería Kawasaki, borrar avería, testigo FI"
         />
         <link rel="canonical" href={DEFAULT_SEO.siteUrl} />
         <meta property="og:title" content={DEFAULT_SEO.defaultTitle} />
@@ -481,7 +477,7 @@ export default function Home() {
                   {compatibleModels.map((item) => (
                     <div
                       key={item.model}
-                      className="grid gap-5 bg-[#151616] p-6 sm:grid-cols-[1fr_0.8fr_auto] sm:items-center sm:p-7"
+                      className="grid gap-4 bg-[#151616] p-5 sm:grid-cols-[1fr_0.8fr_auto] sm:items-center sm:px-7 sm:py-5"
                     >
                       <div>
                         <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35">Modelo</div>
