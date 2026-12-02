@@ -457,7 +457,7 @@ export default function ProductDetail() {
                       ? (isInCart(product.id) ? 'Añadir más al carrito' : 'Añadir al carrito')
                       : product.status === 'OUT_OF_STOCK'
                         ? 'Avisarme cuando vuelva'
-                        : 'Reservar mi plaza en el lanzamiento'}
+                        : 'Consultar disponibilidad'}
                   </Button>
                 </div>
                 
