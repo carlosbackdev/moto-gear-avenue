@@ -110,6 +110,7 @@ export interface Order {
   cartShadedIds: number[];
   status: OrderStatus;
   total: number;
+  shippingCost?: number | null;
   notes?: string;
   createdAt: string;
   updatedAt: string;
@@ -189,6 +190,7 @@ export interface CreateOrderRequest {
   checkoutId: number;
   cartShadedItemIds: number[];
   total: number;
+  shippingCost?: number | null;
   notes?: string;
 }
 

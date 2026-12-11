@@ -1,3 +1,4 @@
+import { getOrderAmounts } from '@/lib/shipping';
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -136,12 +137,7 @@ export default function Success() {
     );
   }
 
-  // Calcular totales basados en los items del carrito sombreado
-  const subtotal = shadedCartItems.reduce((sum, item) => {
-    const price = item.product.sellPrice || item.product.price;
-    return sum + (price * item.quantity);
-  }, 0);
-  const shippingCost = subtotal >= 50 ? 0 : 1.99;
+  const { subtotal, shippingCost } = getOrderAmounts(order, shadedCartItems);
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
