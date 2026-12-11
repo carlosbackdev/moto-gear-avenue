@@ -472,12 +472,10 @@ export default function ProductDetail() {
               {/* Trust Badges */}
               <Card>
                 <CardContent className="p-4 space-y-3">
-                  {product.shippingCost != null && (
-                    <div className="flex items-center gap-3 text-sm">
-                      <Package className="h-5 w-5 text-primary" />
-                      <span>Envío: {product.shippingCost.toFixed(2)}€</span>
-                    </div>
-                  )}
+                  <div className="flex items-center gap-3 text-sm">
+                    <Package className="h-5 w-5 text-primary" />
+                    <span>Gastos de envío calculados en el carrito</span>
+                  </div>
                   {deliveryEstimate && (
                     <div className="flex items-center gap-3 text-sm">
                       <Truck className="h-5 w-5 text-primary" />
