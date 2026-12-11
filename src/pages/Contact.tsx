@@ -1,46 +1,48 @@
 import { PrivacyNotice } from '@/components/legal/PrivacyNotice';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useLocation } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Mail, Radio, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+import { leadService } from '@/services/lead.service';
 
 const EMAIL = 'motogearspain@gmail.com';
 
+const emptyForm = {
+  name: '',
+  email: '',
+  motorcycle: '',
+  year: '',
+  message: '',
+};
+
 export default function Contact() {
-  const location = useLocation();
-  const querySubject = useMemo(() => new URLSearchParams(location.search).get('subject'), [location.search]);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    motorcycle: '',
-    year: '',
-    message: '',
-  });
+  const [formData, setFormData] = useState(emptyForm);
+  const [submitState, setSubmitState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-
-    const subject = querySubject === 'early-access'
-      ? 'Consulta sobre disponibilidad de MotoGear'
-      : `Consulta de compatibilidad · ${formData.motorcycle || 'Kawasaki'}`;
-    const body = [
-      `Nombre: ${formData.name}`,
-      `Email: ${formData.email}`,
-      `Moto: ${formData.motorcycle}`,
-      `Año: ${formData.year || 'No indicado'}`,
-      '',
-      formData.message || 'Quiero recibir información sobre el producto y la compatibilidad de mi moto.',
-    ].join('\n');
-
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSubmitState('sending');
+    try {
+      await leadService.createLead({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        motorcycleModel: formData.motorcycle.trim(),
+        motorcycleYear: formData.year.trim() || undefined,
+        message: formData.message.trim() || undefined,
+        source: 'CONTACT',
+      });
+      setFormData(emptyForm);
+      setSubmitState('sent');
+    } catch {
+      setSubmitState('error');
+    }
   };
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -118,9 +120,7 @@ export default function Contact() {
                 <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">Tu moto</span>
                 <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em]">Consultar compatibilidad</h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Al enviar, se abrirá tu aplicación de correo con el mensaje preparado. Si solo quieres que te avisemos
-                  cuando haya unidades o consultar la compatibilidad de tu moto, es más rápido usar el botón "Consultar
-                  compatibilidad" de la portada: ese sí queda registrado y te contestamos sin que tengas que enviar nada.
+                  Te responderemos en el correo que indiques.
                 </p>
               </div>
 
@@ -131,6 +131,7 @@ export default function Contact() {
                     <Input
                       id="name"
                       name="name"
+                      maxLength={150}
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Tu nombre"
@@ -144,6 +145,7 @@ export default function Contact() {
                       id="email"
                       name="email"
                       type="email"
+                      maxLength={200}
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="tu@email.com"
@@ -159,6 +161,7 @@ export default function Contact() {
                     <Input
                       id="motorcycle"
                       name="motorcycle"
+                      maxLength={150}
                       value={formData.motorcycle}
                       onChange={handleChange}
                       placeholder="Ej. Kawasaki ER-6n"
@@ -172,6 +175,7 @@ export default function Contact() {
                       id="year"
                       name="year"
                       inputMode="numeric"
+                      maxLength={10}
                       value={formData.year}
                       onChange={handleChange}
                       placeholder="Ej. 2009"
@@ -185,6 +189,7 @@ export default function Contact() {
                   <Textarea
                     id="message"
                     name="message"
+                    maxLength={2000}
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Cuéntanos qué datos o funciones te interesan..."
@@ -193,10 +198,12 @@ export default function Contact() {
                   />
                 </div>
 
-                <Button type="submit" size="lg" className="h-[52px] w-full rounded-full text-base sm:w-auto sm:px-8">
-                  Preparar email
+                <Button type="submit" size="lg" disabled={submitState === 'sending'} className="h-[52px] w-full rounded-full text-base sm:w-auto sm:px-8">
+                  {submitState === 'sending' ? 'Enviando…' : 'Enviar consulta'}
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
+                {submitState === 'sent' && <p role="status" className="text-sm text-green-700">Hemos recibido tu consulta.</p>}
+                {submitState === 'error' && <p role="alert" className="text-sm text-red-700">No hemos podido guardar tu consulta. Vuelve a intentarlo o escríbenos a {EMAIL}.</p>}
 
                 <div className="flex gap-3 border-t border-black/8 pt-5 text-xs leading-relaxed text-muted-foreground">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
