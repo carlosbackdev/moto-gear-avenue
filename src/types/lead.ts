@@ -3,7 +3,7 @@
  * Refleja el DTO `LeadRequest` / entidad `Lead` del backend (módulo shop.lead).
  */
 
-export type LeadSource = 'EARLY_ACCESS' | 'COMPATIBILITY';
+export type LeadSource = 'EARLY_ACCESS' | 'COMPATIBILITY' | 'CONTACT';
 
 export interface LeadRequest {
   name: string;
