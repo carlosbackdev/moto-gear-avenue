@@ -1,3 +1,4 @@
+import { getCartShipping } from '@/lib/shipping';
 import { Link, useNavigate } from 'react-router-dom';
 import { Trash2, Plus, Minus, ShoppingBag } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
@@ -9,6 +10,7 @@ import { getDiscountDetails } from '@/lib/pricing';
 
 export default function Cart() {
   const { cart, removeItem, updateQuantity, clearCart, totalAmount, totalItems, totalSavings } = useCart();
+  const shippingCost = getCartShipping(cart, totalAmount);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -151,14 +153,14 @@ export default function Cart() {
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Envío</span>
                     <span className="font-semibold text-primary">
-                      {totalAmount >= 50 ? 'GRATIS' : '1.99€'}
+                      {shippingCost === 0 ? 'GRATIS' : `${shippingCost.toFixed(2)}€`}
                     </span>
                   </div>
                   <div className="border-t pt-2 mt-2">
                     <div className="flex justify-between text-lg font-bold">
                       <span>Total</span>
                       <span className="text-primary">
-                        {(totalAmount + (totalAmount >= 50 ? 0 : 1.99)).toFixed(2)}€
+                        {(totalAmount + shippingCost).toFixed(2)}€
                       </span>
                     </div>
                   </div>

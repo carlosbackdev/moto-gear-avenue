@@ -1,3 +1,4 @@
+import { getCartShipping } from '@/lib/shipping';
 import { PrivacyNotice } from '@/components/legal/PrivacyNotice';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -22,8 +23,7 @@ export default function Checkout() {
   const [savedCheckouts, setSavedCheckouts] = useState<Checkout[]>([]);
   const [selectedCheckoutId, setSelectedCheckoutId] = useState<number | null>(null);
   
-  // Calculate shipping cost: 1.99€ if total < 50€, free otherwise
-  const shippingCost = totalAmount < 50 ? 1.99 : 0;
+  const shippingCost = getCartShipping(cart, totalAmount);
   const finalTotal = totalAmount + shippingCost;
   
   const [formData, setFormData] = useState({
