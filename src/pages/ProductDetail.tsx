@@ -13,6 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ProductGallery } from '@/components/product/ProductGallery';
 import { ProductReviews } from '@/components/product/ProductReviews';
+import { InstallVideo } from '@/components/product/InstallVideo';
 import { OnboardComputerSpecs, ONBOARD_COMPUTER_SLUG } from '@/components/product/OnboardComputerSpecs';
 import { LeadCaptureModal } from '@/components/shared/LeadCaptureModal';
 import { toast } from 'sonner';
@@ -498,6 +499,8 @@ export default function ProductDetail() {
             {informationCard}
           </div>
         )}
+
+        {product.slug === ONBOARD_COMPUTER_SLUG && <InstallVideo />}
 
         {/* Reviews Section */}
         <ProductReviews productId={product.id} />
