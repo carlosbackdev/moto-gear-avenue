@@ -56,6 +56,7 @@ export const Footer = () => {
               <li><Link to="/contact" className="transition hover:text-primary">Contacto</Link></li>
               <li><Link to="/terms" className="transition hover:text-primary">Aviso legal y condiciones</Link></li>
               <li><Link to="/privacy" className="transition hover:text-primary">Privacidad</Link></li>
+              <li><Link to="/app-privacy" className="transition hover:text-primary">Privacidad de la app</Link></li>
               <li>
                 <a href="mailto:motogearspain@gmail.com" className="inline-flex items-center transition hover:text-primary">
                   Escribirnos <ArrowUpRight className="ml-1 h-3.5 w-3.5" />
