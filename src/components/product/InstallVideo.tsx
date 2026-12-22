@@ -45,6 +45,24 @@ export function InstallVideo() {
               </li>
             ))}
           </ol>
+          <figure className="grid gap-4 rounded-xl border bg-muted/40 p-3 sm:grid-cols-[8rem_1fr] sm:items-center">
+            <img
+              src="/media/motogear-soporte-manillar.webp"
+              alt="Soporte MotoGear con abrazadera de manillar y base para la pantalla sobre el depósito de una Kawasaki."
+              width={1086}
+              height={1448}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] w-full rounded-lg object-cover object-center"
+            />
+            <figcaption className="space-y-1">
+              <h3 className="font-semibold">Soporte de manillar</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                El nuevo soporte de abrazadera permite colocar la pantalla junto al cuadro. Comprueba el diámetro del
+                manillar y el espacio disponible para que no interfiera con los mandos ni con el giro de la dirección.
+              </p>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
