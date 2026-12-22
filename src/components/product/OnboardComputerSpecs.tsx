@@ -13,9 +13,8 @@ import {
   Zap,
 } from 'lucide-react';
 import { DeviceVideo } from '@/components/product/DeviceVideo';
+import { ConnectedScreenPhotos } from '@/components/product/ConnectedScreenPhotos';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-
-export { ONBOARD_COMPUTER_SLUG } from '@/lib/onboard-computer';
 
 const SPEC_ROWS: Array<[string, string]> = [
   ['Conexión', 'Directa al conector de diagnóstico Kawasaki de 4 pines, plug & play.'],
@@ -26,6 +25,7 @@ const SPEC_ROWS: Array<[string, string]> = [
   ['Protección eléctrica', 'Fusible, diodo y supresor TVS para el entorno eléctrico de una motocicleta.'],
   ['Respaldo', 'Supercondensador para reducir reinicios ante microcaídas de tensión durante el arranque.'],
   ['Funcionamiento', 'Autónomo: la telemetría continúa aunque no haya un móvil conectado.'],
+  ['Montaje', 'El soporte de abrazadera para el manillar es una opción de instalación.'],
 ];
 
 const HIGHLIGHTS = [
@@ -49,6 +49,8 @@ const APP_FUNCTIONS = [
   'Acceso a recomendaciones de diagnóstico y documentación asociada.',
   'Configuración de pantallas, perfiles y datos visibles en el dispositivo.',
   'Mantenimientos, recordatorios, históricos y analítica ampliada.',
+  'Indicaciones GPS de Google Maps y hora estimada de llegada en MotoGear (solo en Android).',
+  'Canción y artista en reproducción y notificaciones del móvil en la pantalla de MotoGear.',
 ];
 
 const COMPATIBILITY = COMPATIBLE_MODELS.map(({ model, years }) => [model, years, 'Compatible'] as const);
@@ -80,8 +82,9 @@ export function OnboardComputerSpecs() {
               El ordenador de a bordo funciona sin la app.
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-white/60">
-              La pantalla integrada es la interfaz principal durante la conducción. La app se conecta solo cuando quieres
-              diagnóstico detallado, configuración, mantenimiento o históricos.
+              Consulta la marcha, la temperatura del refrigerante y el voltaje de la batería en la pantalla integrada.
+              Al conectar el móvil puedes añadir indicaciones GPS (solo en Android), música y notificaciones, además
+              de consultar el diagnóstico y personalizar los datos que ves en pantalla.
             </p>
             <div className="mt-7 flex flex-wrap gap-2">
               {['Pantalla integrada', 'Perfiles de marcha', 'Aviso de DTC', 'App opcional'].map((item) => (
@@ -144,7 +147,7 @@ export function OnboardComputerSpecs() {
                 </span>
                 <div>
                   <h3 className="font-display text-lg font-semibold">En la app complementaria</h3>
-                  <p className="mt-0.5 text-xs text-muted-foreground">Más detalle, configuración y mantenimiento</p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">Diagnóstico, configuración y conectividad móvil</p>
                 </div>
               </div>
               <div className="mt-5">
@@ -152,6 +155,8 @@ export function OnboardComputerSpecs() {
               </div>
             </div>
           </div>
+
+          <ConnectedScreenPhotos />
 
           <div className="flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/5 p-4 text-sm leading-relaxed text-foreground/80">
             <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />

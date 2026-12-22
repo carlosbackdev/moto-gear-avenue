@@ -20,6 +20,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { ProductCard } from '@/components/shared/ProductCard';
 import { LeadCaptureModal } from '@/components/shared/LeadCaptureModal';
+import { ConnectedScreenPhotos } from '@/components/product/ConnectedScreenPhotos';
 import { DEFAULT_SEO } from '@/lib/seo';
 import { productService } from '@/services/product.service';
 import { Product } from '@/types/models';
@@ -89,7 +90,7 @@ const faqs = [
   {
     question: '¿Necesita el móvil para funcionar?',
     answer:
-      'No. El producto principal es el dispositivo con pantalla integrada. La telemetría y los perfiles de marcha funcionan de forma autónoma; la app amplía el diagnóstico, la configuración y el mantenimiento.',
+      'La telemetría y los perfiles de marcha funcionan sin el móvil. Conecta el teléfono para usar la app de diagnóstico y configuración, ver música y notificaciones o recibir indicaciones GPS de Google Maps (solo en Android).',
   },
   {
     question: '¿Es solo un indicador de marcha?',
@@ -233,7 +234,9 @@ export default function Home() {
               </h1>
 
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/62 sm:text-xl">
-                Marcha engranada, temperatura y batería en una pantalla que funciona sin el móvil. Y, cuando necesitas más información, diagnóstico de averías y configuración desde la app complementaria.
+                Marcha engranada, temperatura y batería en una pantalla que funciona sin el móvil. Si conectas tu
+                teléfono, puedes ver qué música suena, recibir notificaciones y seguir indicaciones GPS (solo en
+                Android). Desde la app complementaria también puedes diagnosticar averías y configurar la pantalla.
               </p>
 
               {showcaseProduct && (
@@ -288,17 +291,14 @@ export default function Home() {
                 </Button>
               </div>
 
-              <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-xs font-medium uppercase tracking-[0.12em] text-white/45">
-                <span className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-primary" /> Plug & Play
-                </span>
-                <span className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-primary" /> Lectura directa de ECU
-                </span>
-                <span className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-primary" /> Escáner de averías FI
-                </span>
-              </div>
+              <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-xs font-medium uppercase tracking-[0.12em] text-white/60">
+                {['Plug & Play', 'Lectura directa de ECU', 'Escáner de averías FI', 'Conectividad móvil', 'GPS (solo Android)', 'Música y notificaciones'].map((feature) => (
+                  <li key={feature} className="flex items-center gap-2">
+                    <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-primary" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <ProductPhoto />
@@ -348,8 +348,8 @@ export default function Home() {
                   Más información en tu cuadro.
                 </h2>
                 <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                  El equipo se conecta al diagnóstico Kawasaki, lee la ECU, procesa los datos y los muestra en su propia
-                  pantalla. Puedes conducir, cambiar de perfil y detectar que existe una avería sin sacar el teléfono.
+                  MotoGear lee los datos de la ECU de tu Kawasaki y los muestra en su propia pantalla. Puedes cambiar
+                  de perfil y ver si hay una avería registrada sin conectar el teléfono.
                 </p>
 
                 <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -370,6 +370,19 @@ export default function Home() {
                   Mira cómo funciona en una Kawasaki real. Consulta las características y el contenido del kit en la ficha del producto.
                 </p>
               </div>
+            </div>
+
+            <div className="mt-12 grid items-center gap-6 rounded-[1.75rem] border border-black/8 bg-white p-5 sm:p-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10">
+              <div>
+                <Smartphone aria-hidden="true" className="h-6 w-6 text-primary" />
+                <h3 className="mt-3 font-display text-2xl font-semibold tracking-[-0.025em]">Conectividad móvil</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">
+                  Conecta tu teléfono para ver las notificaciones y saber qué canción está sonando.
+                  Con Android también puedes seguir las indicaciones de Google Maps y ver la hora estimada de llegada
+                  junto a la marcha y la temperatura.
+                </p>
+              </div>
+              <ConnectedScreenPhotos />
             </div>
 
             <div className="mt-20 grid gap-5 lg:grid-cols-3">
