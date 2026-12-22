@@ -12,6 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ProductGallery } from '@/components/product/ProductGallery';
+import { ProductMarkdown } from '@/components/product/ProductMarkdown';
 import { ProductReviews } from '@/components/product/ProductReviews';
 import { InstallVideo } from '@/components/product/InstallVideo';
 import { OnboardComputerSpecs } from '@/components/product/OnboardComputerSpecs';
@@ -20,6 +21,10 @@ import { toast } from 'sonner';
 import { ONBOARD_COMPUTER_SLUG } from '@/lib/onboard-computer';
 import { generateSlug, truncateDescription, DEFAULT_SEO } from '@/lib/seo';
 import { getDiscountDetails } from '@/lib/pricing';
+
+function isMobileAppSpecification(label: string) {
+  return /^app[\s_]+m[oó]vil$/i.test(label.trim().normalize('NFC'));
+}
 
 export default function ProductDetail() {
   const { id, slug } = useParams<{ id: string; slug?: string }>();
@@ -216,7 +221,7 @@ export default function ProductDetail() {
   );
   const metaTitle = `${product.name} | MotoGear`;
   const informationCard = ((cleanedSpecs && Object.keys(cleanedSpecs).length > 0) || product.description) && (
-    <Card>
+    <Card className="min-w-0">
       <CardHeader><CardTitle>Información del Producto</CardTitle></CardHeader>
       <CardContent>
         <Tabs defaultValue="details" className="w-full">
@@ -226,18 +231,25 @@ export default function ProductDetail() {
           </TabsList>
           <TabsContent value="specifications" className="mt-4">
             {cleanedSpecs && Object.keys(cleanedSpecs).length > 0 ? (
-              <dl className="space-y-2">
-                {Object.entries(cleanedSpecs).map(([key, value]) => (
-                  <div key={key} className="flex justify-between gap-3 border-b border-border py-2 last:border-0">
-                    <dt className="font-medium text-muted-foreground">{key}</dt>
-                    <dd className="text-foreground">{String(value)}</dd>
-                  </div>
-                ))}
+              <dl className="divide-y divide-border">
+                {Object.entries(cleanedSpecs).map(([key, value]) =>
+                  isMobileAppSpecification(key) ? (
+                    <div key={key} className="space-y-2 py-4">
+                      <dt className="font-semibold text-foreground">App móvil</dt>
+                      <dd><ProductMarkdown>{String(value)}</ProductMarkdown></dd>
+                    </div>
+                  ) : (
+                    <div key={key} className="grid gap-1 py-3 [overflow-wrap:anywhere] sm:grid-cols-[minmax(0,8rem)_minmax(0,1fr)] sm:gap-4">
+                      <dt className="font-medium text-muted-foreground">{key}</dt>
+                      <dd className="whitespace-pre-line text-foreground">{String(value)}</dd>
+                    </div>
+                  )
+                )}
               </dl>
             ) : <p className="text-sm text-muted-foreground">No hay especificaciones disponibles</p>}
           </TabsContent>
           <TabsContent value="details" className="mt-4">
-            <div className="text-muted-foreground leading-relaxed">{product.description || 'No hay detalles disponibles'}</div>
+            <ProductMarkdown>{product.description || 'No hay detalles disponibles'}</ProductMarkdown>
           </TabsContent>
         </Tabs>
       </CardContent>

@@ -235,8 +235,8 @@ export default function Home() {
 
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/62 sm:text-xl">
                 Marcha engranada, temperatura y batería en una pantalla que funciona sin el móvil. Si conectas tu
-                teléfono, puedes ver qué música suena, recibir notificaciones y seguir indicaciones GPS (solo en
-                Android). Desde la app complementaria también puedes diagnosticar averías y configurar la pantalla.
+                teléfono, puedes ver qué música suena, recibir notificaciones y seguir indicaciones GPS. Desde la app
+                complementaria también puedes diagnosticar averías y configurar la pantalla.
               </p>
 
               {showcaseProduct && (
